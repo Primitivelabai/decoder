@@ -232,7 +232,7 @@ export class ScientificEffectsManager {
           depthWrite: false,
         });
       } else if (isCombustion && flameTex) {
-        // HDR incandescent flame wisps (> 1.0 RGB triggers AgX soft highlight desaturation + UnrealBloom)
+        // HDR incandescent flame wisps (> 1.0 RGB triggers AgX soft highlight desaturation)
         const hdrFlame = baseColor.clone().multiplyScalar(1.85);
         mat = new THREE.MeshBasicMaterial({
           color: hdrFlame,
@@ -255,7 +255,7 @@ export class ScientificEffectsManager {
           blending: isThermal ? THREE.AdditiveBlending : THREE.NormalBlending,
         });
       } else if (isEnergyPulse) {
-        // HDR coherent photon / signal wave-packet (> 1.4 RGB catches UnrealBloomPass cleanly)
+        // HDR coherent photon / signal wave-packet (> 1.4 RGB reads as a bright additive core)
         const hdrPulse = baseColor.clone().multiplyScalar(1.65);
         mat = new THREE.MeshBasicMaterial({
           color: hdrPulse,
