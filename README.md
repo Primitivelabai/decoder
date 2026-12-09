@@ -32,7 +32,7 @@ Describe a machine, a device or an organ as plain data. Get an interactive exhib
 
 <br clear="right">
 
-## Seven exhibits included
+## Eight exhibits included
 
 |                                                                                |                                                                                     |                                                                                  |
 | :----------------------------------------------------------------------------: | :---------------------------------------------------------------------------------: | :------------------------------------------------------------------------------: |
@@ -40,8 +40,8 @@ Describe a machine, a device or an organ as plain data. Get an interactive exhib
 |                              **Espresso machine**                              |                                **Mechanical watch**                                 |                                 **Human heart**                                  |
 | <img src="docs/media/exhibit-four_stroke_engine.jpg" alt="Four-stroke engine"> |      <img src="docs/media/exhibit-optical_camera.jpg" alt="Mirrorless camera">      | <img src="docs/media/exhibit-computer_processor.jpg" alt="Multi-core processor"> |
 |                             **Four-stroke engine**                             |                                **Mirrorless camera**                                |                                  **Processor**                                   |
-|  <img src="docs/media/exhibit-mechanical_pencil.jpg" alt="Mechanical pencil">  |                                                                                     |                                                                                  |
-|                             **Mechanical pencil**                              |                                                                                     |                                                                                  |
+|  <img src="docs/media/exhibit-mechanical_pencil.jpg" alt="Mechanical pencil">  |   <img src="docs/media/exhibit-vintage_television.jpg" alt="Vintage television">    |                                                                                  |
+|                             **Mechanical pencil**                              |                               **Vintage television**                                |                                                                                  |
 
 ## Studio
 

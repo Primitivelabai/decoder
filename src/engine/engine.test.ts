@@ -29,8 +29,12 @@ test('unit conversions convert pressure, length, and temperature accurately', ()
   assert.ok(Math.abs(convertUnit(100, 'C', 'K') - 373.15) < 1e-6);
 });
 
-test('all 7 demonstration exhibits pass formal schema, validation, simulation, SVG illustration, and export checks', () => {
-  assert.equal(BUILTIN_EXHIBITS.length, 7, 'Expected 6 core exhibits + 1 mechanical pencil generalisation test');
+test('all 8 demonstration exhibits pass formal schema, validation, simulation, SVG illustration, and export checks', () => {
+  assert.equal(
+    BUILTIN_EXHIBITS.length,
+    8,
+    'Expected 6 core exhibits + 2 generalisation tests (mechanical pencil, vintage television)',
+  );
   const sdk = new DecoderSDK();
 
   for (const project of BUILTIN_EXHIBITS) {
