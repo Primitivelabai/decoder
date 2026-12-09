@@ -6,6 +6,7 @@ import { humanHeartProject } from './humanHeart';
 import { mechanicalPencilProject } from './mechanicalPencil';
 import { mechanicalWatchProject } from './mechanicalWatch';
 import { opticalCameraProject } from './opticalCamera';
+import { vintageTelevisionProject } from './vintageTelevision';
 
 export const BUILTIN_EXHIBITS: DecoderProject[] = [
   espressoMachineProject,
@@ -15,6 +16,7 @@ export const BUILTIN_EXHIBITS: DecoderProject[] = [
   opticalCameraProject,
   computerProcessorProject,
   mechanicalPencilProject,
+  vintageTelevisionProject,
 ];
 
 export {
@@ -25,4 +27,5 @@ export {
   opticalCameraProject,
   computerProcessorProject,
   mechanicalPencilProject,
+  vintageTelevisionProject,
 };
