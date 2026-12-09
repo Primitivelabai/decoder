@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- Removed the bloom pass. It was catching bright reflections on metal and glass, so parts glowed with a white haze in Select mode, and the look jumped when switching to Move, Rotate or Scale (those modes skip post-processing).
+
 ## 0.2.0 — Rendering upgrade
 
 A big step up in how exhibits look, in the live viewer, in Studio and in standalone HTML exports. No changes to the `.decoder.json` format: existing exhibits render with the new engine as they are.

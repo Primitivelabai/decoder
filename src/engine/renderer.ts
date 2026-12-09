@@ -6,7 +6,6 @@ import { RectAreaLightUniformsLib } from 'three/addons/lights/RectAreaLightUnifo
 import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
 import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
 import { GTAOPass } from 'three/addons/postprocessing/GTAOPass.js';
-import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js';
 import { BokehPass } from 'three/addons/postprocessing/BokehPass.js';
 import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
 import { OutlinePass } from 'three/addons/postprocessing/OutlinePass.js';
@@ -308,7 +307,6 @@ export class DecoderViewport {
   private composer: EffectComposer | null = null;
   private renderPass: RenderPass | null = null;
   private gtaoPass: GTAOPass | null = null;
-  private bloomPass: UnrealBloomPass | null = null;
   private bokehPass: BokehPass | null = null;
   private outlinePass: PartOutlinePass | null = null;
   private outputPass: OutputPass | null = null;
@@ -680,9 +678,6 @@ export class DecoderViewport {
         });
         this.gtaoPass.blendIntensity = 0.88;
         this.composer.addPass(this.gtaoPass);
-
-        this.bloomPass = new UnrealBloomPass(new THREE.Vector2(w, h), 0.18, 0.36, 1.05);
-        this.composer.addPass(this.bloomPass);
 
         this.bokehPass = new BokehPass(this.scene, this.perspCamera, {
           focus: 4.5,
@@ -1077,7 +1072,6 @@ export class DecoderViewport {
     this.renderer.setSize(w, h, false);
     this.composer?.setSize(w, h);
     this.gtaoPass?.setSize(w, h);
-    this.bloomPass?.setSize(w, h);
     if (this.bokehPass) {
       (this.bokehPass.uniforms as Record<string, THREE.IUniform>)['aspect'].value = aspect;
     }
@@ -2345,7 +2339,6 @@ export class DecoderViewport {
     (this.sectionCapMesh.material as THREE.Material).dispose();
 
     this.outlinePass?.dispose();
-    this.bloomPass?.dispose();
     this.pathTracer.dispose();
     this.composer?.dispose();
     this.transformControls.dispose();
