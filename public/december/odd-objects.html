@@ -1,0 +1,318 @@
+<!doctype html>
+<html lang="en-AU">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Odd Objects · Primitive WebGL</title>
+<style>
+  :root { color: #292322; background: #f5f0e5; font: 16px system-ui, sans-serif; }
+  * { box-sizing: border-box; }
+  body { margin: 0; min-height: 100svh; display: grid; place-items: center; padding: clamp(16px, 4vw, 62px); }
+  main { width: min(1240px, 100%); display: grid; grid-template-columns: minmax(220px, .66fr) minmax(0, 1.65fr); gap: clamp(20px, 5vw, 82px); align-items: center; }
+  h1, h2 { font-family: Georgia, serif; font-weight: 400; }
+  h1 { font-size: clamp(3rem, 6.5vw, 6.4rem); line-height: .86; letter-spacing: -.067em; margin: 0 0 .4em; }
+  h2 { margin: .7em 0 .15em; font-size: clamp(1.4rem, 2.3vw, 2.1rem); }
+  p { line-height: 1.45; color: #564a45; margin: 0 0 1.25rem; }
+  button, a { color: inherit; font: inherit; font-size: .875rem; }
+  button { cursor: pointer; background: #fff9ef; border: 1px solid #a79587; border-radius: 18px; padding: .48rem .86rem; }
+  button:focus-visible, a:focus-visible, canvas:focus-visible { outline: 2px solid #5e3477; outline-offset: 3px; }
+  button[aria-pressed="true"], #action { background: #292322; color: #fff9ef; border-color: #292322; }
+  button:hover { filter: brightness(.91); }
+  button:disabled { opacity: .5; cursor: default; }
+  .controls { display: flex; gap: .55rem; align-items: center; flex-wrap: wrap; }
+  .stage { position: relative; border: 1px solid #bda99b; border-radius: 14px; overflow: hidden; background: #e8c279; }
+  canvas { width: 100%; aspect-ratio: 1.36; display: block; cursor: grab; touch-action: none; outline-offset: -4px; }
+  canvas:active { cursor: grabbing; }
+  .hint { position: absolute; bottom: .55rem; right: .65rem; background: #fff8ede0; border-radius: 6px; margin: 0; padding: .27rem .5rem; font-size: .75rem; pointer-events: none; }
+  #problem { margin: 0; padding: 2rem; }
+  .borrow { display: inline-block; margin-top: 1.15rem; text-underline-offset: .22em; }
+  @media (max-width: 760px) { main { grid-template-columns: 1fr; gap: 1.2rem; } h1 br { display: none; } h1 { margin-bottom: .25em; } }
+</style>
+
+
+<main>
+  <header>
+    <h1>Odd<br> Objects</h1>
+    <div class="controls" aria-label="Choose an object">
+      <button type="button" data-object="0" aria-pressed="true" disabled>Mug</button>
+      <button type="button" data-object="1" aria-pressed="false" disabled>Spoon</button>
+    </div>
+    <h2 id="name">The Shy Mug</h2>
+    <p id="description">Its handle doesn’t want to be caught.</p>
+    <div class="controls">
+      <button type="button" id="action" disabled>Reach for the handle</button>
+      <button type="button" id="reset" disabled>Reset</button>
+    </div>
+    <a class="borrow" href="data:text/javascript;base64,LyogSW50ZXJhY3RpdmUgbW90aW9uIGZvciBzaW1wbGUgb2JqZWN0cy4gTm8gcmVuZGVyZXIsIHNjZW5lIGFzc2V0cyBvciBpbnB1dCBoYW5kbGVycyByZXF1aXJlZC4gKi8KKGZ1bmN0aW9uIGV4cG9zZU9kZE1vdGlvbihyb290KSB7CiAgZnVuY3Rpb24gYXBwcm9hY2goY3VycmVudCwgdGFyZ2V0LCBzZWNvbmRzLCBzcGVlZCA9IDgpIHsKICAgIGNvbnN0IG5leHQgPSB0YXJnZXQgKyAoY3VycmVudCAtIHRhcmdldCkgKiBNYXRoLmV4cCgtTWF0aC5tYXgoMCwgc2Vjb25kcykgKiBzcGVlZCk7CiAgICByZXR1cm4gTWF0aC5hYnMobmV4dCAtIHRhcmdldCkgPCAwLjAwMSA/IHRhcmdldCA6IG5leHQ7CiAgfQoKICBmdW5jdGlvbiBkb2RnZUhhbmRsZShjdXJyZW50LCBjYW1lcmFBbmdsZSkgewogICAgY29uc3QgZGlmZmVyZW5jZSA9IE1hdGguYXRhbjIoTWF0aC5zaW4oY2FtZXJhQW5nbGUgKyBNYXRoLlBJIC0gY3VycmVudCksIE1hdGguY29zKGNhbWVyYUFuZ2xlICsgTWF0aC5QSSAtIGN1cnJlbnQpKTsKICAgIGlmIChNYXRoLmFicyhkaWZmZXJlbmNlKSA8IDAuMjQpIHJldHVybiBjdXJyZW50ICsgMS43NDsKICAgIHJldHVybiBjdXJyZW50ICsgZGlmZmVyZW5jZTsKICB9CgogIGNvbnN0IGdsc2wgPSBgCiAgICAvLyBUaGUgc3RyYWlnaHQgc2hhZnQgYmVjb21lcyBhbiBhcmMuIFRoZSBlYXNpbmcgcHJlc2VydmVzIGl0cyBsZW5ndGguCiAgICB2ZWMzIG9kZFNwb29uU2hhZnQoZmxvYXQgdCwgZmxvYXQgY3VybCkgewogICAgICBmbG9hdCBhbmdsZSA9IHQgKiA1LjUgKiBjdXJsOwogICAgICBmbG9hdCByYWRpdXMgPSAxLjM2IC8gbWF4KDAuMDAxLCA1LjUgKiBjdXJsKTsKICAgICAgZmxvYXQgYWxvbmcgPSBjdXJsIDwgMC4wMDEgPyAxLjM2ICogdCA6IHNpbihhbmdsZSkgKiByYWRpdXM7CiAgICAgIGZsb2F0IHVwID0gY3VybCA8IDAuMDAxID8gMC4wIDogKDEuMCAtIGNvcyhhbmdsZSkpICogcmFkaXVzOwogICAgICByZXR1cm4gdmVjMyhhbG9uZyAtIDAuMDksIDAuMTkgKyB1cCwgMC4xMyAqIHQgKiBjdXJsKTsKICAgIH0KICBgOwoKICBjb25zdCBtb3Rpb24gPSBPYmplY3QuZnJlZXplKHsgYXBwcm9hY2gsIGRvZGdlSGFuZGxlLCBnbHNsIH0pOwogIGlmICh0eXBlb2YgbW9kdWxlICE9PSAidW5kZWZpbmVkIiAmJiBtb2R1bGUuZXhwb3J0cykgbW9kdWxlLmV4cG9ydHMgPSBtb3Rpb247CiAgZWxzZSByb290LlByaW1pdGl2ZU9kZE1vdGlvbiA9IG1vdGlvbjsKfSkoZ2xvYmFsVGhpcyk7Cg==" download="odd-motion.js">Borrow motion</a>
+  </header>
+  <section class="stage" aria-label="Playable 3D object">
+    <canvas id="object" tabindex="0" aria-label="Drag or use the arrow keys to orbit the object."></canvas>
+    <p class="hint">Drag to look around</p>
+    <p id="problem" role="alert" hidden></p>
+  </section>
+</main>
+<script>/* Interactive motion for simple objects. No renderer, scene assets or input handlers required. */
+(function exposeOddMotion(root) {
+  function approach(current, target, seconds, speed = 8) {
+    const next = target + (current - target) * Math.exp(-Math.max(0, seconds) * speed);
+    return Math.abs(next - target) < 0.001 ? target : next;
+  }
+
+  function dodgeHandle(current, cameraAngle) {
+    const difference = Math.atan2(Math.sin(cameraAngle + Math.PI - current), Math.cos(cameraAngle + Math.PI - current));
+    if (Math.abs(difference) < 0.24) return current + 1.74;
+    return current + difference;
+  }
+
+  const glsl = `
+    // The straight shaft becomes an arc. The easing preserves its length.
+    vec3 oddSpoonShaft(float t, float curl) {
+      float angle = t * 5.5 * curl;
+      float radius = 1.36 / max(0.001, 5.5 * curl);
+      float along = curl < 0.001 ? 1.36 * t : sin(angle) * radius;
+      float up = curl < 0.001 ? 0.0 : (1.0 - cos(angle)) * radius;
+      return vec3(along - 0.09, 0.19 + up, 0.13 * t * curl);
+    }
+  `;
+
+  const motion = Object.freeze({ approach, dodgeHandle, glsl });
+  if (typeof module !== "undefined" && module.exports) module.exports = motion;
+  else root.PrimitiveOddMotion = motion;
+})(globalThis);
+</script>
+<script>"use strict";
+
+const canvas = document.querySelector("#object");
+const action = document.querySelector("#action");
+const reset = document.querySelector("#reset");
+const tabs = [...document.querySelectorAll("[data-object]")];
+const nameLabel = document.querySelector("#name");
+const description = document.querySelector("#description");
+const { approach, dodgeHandle, glsl } = PrimitiveOddMotion;
+const vertex = `
+  attribute vec2 position;
+  void main() { gl_Position = vec4(position, 0, 1); }
+`;
+const fragment = `
+  precision highp float;
+  uniform vec2 resolution;
+  uniform float object, handle, curl, yaw, pitch;
+  ${glsl}
+
+  float roundedCylinder(vec3 p, float radius, float height, float rounding) {
+    vec2 d = vec2(length(p.xz) - radius, abs(p.y) - height);
+    return min(max(d.x, d.y), 0.0) + length(max(d, 0.0)) - rounding;
+  }
+  float ellipsoid(vec3 p, vec3 size) {
+    return (length(p / size) - 1.0) * min(size.x, min(size.y, size.z));
+  }
+  float capsule(vec3 p, vec3 a, vec3 b, float radius) {
+    vec3 ray = b - a;
+    float t = clamp(dot(p - a, ray) / dot(ray, ray), 0.0, 1.0);
+    return length(p - a - ray * t) - radius;
+  }
+  vec2 mug(vec3 p) {
+    float outside = roundedCylinder(p - vec3(0, 0.57, 0), 0.475, 0.47, 0.055);
+    float inside = roundedCylinder(p - vec3(0, 0.685, 0), 0.407, 0.47, 0.04);
+    float body = max(outside, -inside);
+    vec3 q = p;
+    q.xz = vec2(dot(p.xz, vec2(sin(handle), cos(handle))), dot(p.xz, vec2(cos(handle), -sin(handle))));
+    q -= vec3(0.603, 0.61, 0);
+    float loop = length(vec2((length(q.xy / vec2(0.26, 0.31)) - 1.0) * 0.26, q.z)) - 0.063;
+    float rim = length(vec2(length(p.xz) - 0.485, p.y - 1.054)) - 0.021;
+    float foot = roundedCylinder(p - vec3(0, 0.059, 0), 0.382, 0.027, 0.027);
+    float surface = min(min(body, foot), loop);
+    return rim < surface ? vec2(rim, 3.0) : vec2(surface, 1.0);
+  }
+  float spoon(vec3 p) {
+    float bowl = ellipsoid(p - vec3(-0.46, 0.157, 0), vec3(0.47, 0.123, 0.30));
+    float hollow = ellipsoid(p - vec3(-0.46, 0.260, 0), vec3(0.41, 0.177, 0.26));
+    float shape = max(bowl, -hollow);
+    vec3 previous = oddSpoonShaft(0.0, curl);
+    for (int i = 1; i <= 11; i++) {
+      vec3 next = oddSpoonShaft(float(i) / 11.0, curl);
+      shape = min(shape, capsule(p, previous, next, mix(0.052, 0.073, float(i) / 11.0)));
+      previous = next;
+    }
+    return shape;
+  }
+  vec2 field(vec3 p) {
+    vec2 shape = object < 0.5 ? mug(p) : vec2(spoon(p), 2.0);
+    return shape.x < p.y ? shape : vec2(p.y, 0.0);
+  }
+  vec3 normalAt(vec3 p) {
+    vec2 e = vec2(0.002, 0);
+    float d = field(p).x;
+    return normalize(vec3(field(p + e.xyy).x - d, field(p + e.yxy).x - d, field(p + e.yyx).x - d));
+  }
+  float shadeAt(vec3 p, vec3 light) {
+    float shade = 1.0;
+    float distance = 0.025;
+    for (int i = 0; i < 16; i++) {
+      float d = field(p + light * distance).x;
+      shade = min(shade, 8.0 * d / distance);
+      distance += clamp(d, 0.022, 0.19);
+    }
+    return clamp(shade, 0.22, 1.0);
+  }
+  void main() {
+    vec2 uv = (gl_FragCoord.xy - 0.5 * resolution) / resolution.y;
+    vec3 focus = object < 0.5 ? vec3(0.09, 0.52, 0) : vec3(0.12, 0.26, 0);
+    float radius = object < 0.5 ? 3.1 : 3.65;
+    vec3 eye = focus + radius * vec3(sin(yaw) * cos(pitch), sin(pitch), cos(yaw) * cos(pitch));
+    vec3 forward = normalize(focus - eye);
+    vec3 right = normalize(cross(forward, vec3(0, 1, 0)));
+    vec3 ray = normalize(forward * 1.44 + uv.x * right + uv.y * cross(right, forward));
+    float distance = 0.0;
+    vec2 hit = vec2(1, 0);
+    for (int i = 0; i < 83; i++) {
+      hit = field(eye + ray * distance);
+      if (hit.x < 0.0015 || distance > 13.0) break;
+      distance += max(0.001, hit.x);
+    }
+    vec3 backdrop = object < 0.5 ? vec3(0.83, 0.50, 0.22) : vec3(0.68, 0.43, 0.56);
+    vec3 colour = backdrop * (0.89 + uv.y * 0.16);
+    if (hit.x < 0.0015 && distance <= 13.0) {
+      vec3 p = eye + ray * distance;
+      vec3 n = normalAt(p);
+      vec3 lamp = normalize(vec3(-0.47, 0.83, 0.47));
+      float soft = shadeAt(p + n * 0.003, lamp);
+      float diffuse = max(0.0, dot(n, lamp));
+      float shine = pow(max(0.0, dot(reflect(ray, n), lamp)), 30.0);
+      vec3 base = backdrop;
+      if (hit.y == 1.0) base = vec3(0.12, 0.48, 0.38);
+      if (hit.y == 2.0) base = vec3(0.26, 0.18, 0.58);
+      if (hit.y == 3.0) base = vec3(0.91, 0.66, 0.28);
+      colour = base * (0.49 + 0.53 * diffuse * soft) + vec3(1.0, 0.90, 0.79) * shine * soft * (hit.y == 0.0 ? 0.0 : 0.24);
+      colour = mix(colour, backdrop * 0.9, smoothstep(5.0, 12.5, distance));
+    }
+    gl_FragColor = vec4(pow(max(colour, 0.0), vec3(0.5)), 1.0);
+  }
+`;
+
+function start() {
+  const gl = canvas.getContext("webgl", { alpha: false, antialias: false });
+  if (!gl) throw new Error("WebGL is unavailable");
+  const program = gl.createProgram();
+  for (const [type, source] of [[gl.VERTEX_SHADER, vertex], [gl.FRAGMENT_SHADER, fragment]]) {
+    const shader = gl.createShader(type);
+    gl.shaderSource(shader, source);
+    gl.compileShader(shader);
+    if (!gl.getShaderParameter(shader, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(shader));
+    gl.attachShader(program, shader);
+    gl.deleteShader(shader);
+  }
+  gl.linkProgram(program);
+  if (!gl.getProgramParameter(program, gl.LINK_STATUS)) throw new Error(gl.getProgramInfoLog(program));
+  gl.useProgram(program);
+  gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
+  gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
+  const location = gl.getAttribLocation(program, "position");
+  gl.enableVertexAttribArray(location);
+  gl.vertexAttribPointer(location, 2, gl.FLOAT, false, 0, 0);
+  const uniforms = Object.fromEntries(["resolution", "object", "handle", "curl", "yaw", "pitch"]
+    .map(key => [key, gl.getUniformLocation(program, key)]));
+  const reduced = matchMedia("(prefers-reduced-motion: reduce)");
+  const objects = [
+    { name: "The Shy Mug", description: "Its handle doesn’t want to be caught.", yaw: 0.18, pitch: 0.38 },
+    { name: "The Tired Spoon", description: "It curls up when you put it to bed.", yaw: 0.18, pitch: 0.68 },
+  ];
+  const clampPitch = value => Math.max(0.16, Math.min(1.15, value));
+  let object = 0, handle, curl, yaw, pitch, desiredHandle, desiredCurl;
+  let last = 0, frame = 0, drag;
+
+  function queue() {
+    if (!frame) frame = requestAnimationFrame(render);
+  }
+
+  function render(now) {
+    frame = 0;
+    const elapsed = last ? Math.min(0.12, (now - last) / 1000) : 1 / 60;
+    handle = reduced.matches ? desiredHandle : approach(handle, desiredHandle, elapsed, 5);
+    curl = reduced.matches ? desiredCurl : approach(curl, desiredCurl, elapsed, 5);
+    const width = Math.max(1, Math.min(canvas.clientWidth, 760));
+    const height = Math.max(1, Math.round(width * canvas.clientHeight / Math.max(canvas.clientWidth, 1)));
+    if (canvas.width !== width || canvas.height !== height) {
+      canvas.width = width;
+      canvas.height = height;
+    }
+    gl.viewport(0, 0, width, height);
+    gl.uniform2f(uniforms.resolution, width, height);
+    for (const [key, value] of Object.entries({ object, handle, curl, yaw, pitch })) gl.uniform1f(uniforms[key], value);
+    gl.drawArrays(gl.TRIANGLES, 0, 3);
+    canvas.dataset.render = "ready";
+    if (handle !== desiredHandle || curl !== desiredCurl) {
+      last = now;
+      queue();
+    } else {
+      // Keep the angle bounded after full turns.
+      handle = Math.atan2(Math.sin(handle), Math.cos(handle));
+      desiredHandle = handle;
+      last = 0;
+    }
+  }
+
+  function choose(index) {
+    object = index;
+    const entry = objects[object];
+    ({ yaw, pitch } = entry);
+    handle = desiredHandle = 1.34;
+    curl = desiredCurl = 0;
+    nameLabel.textContent = entry.name;
+    description.textContent = entry.description;
+    action.textContent = object === 0 ? "Reach for the handle" : "Put it to bed";
+    for (const tab of tabs) tab.setAttribute("aria-pressed", String(Number(tab.dataset.object) === object));
+    queue();
+  }
+
+  action.addEventListener("click", () => {
+    if (object === 0) desiredHandle = dodgeHandle(handle, yaw);
+    else {
+      desiredCurl = 1 - desiredCurl;
+      action.textContent = desiredCurl ? "Wake it up" : "Put it to bed";
+    }
+    queue();
+  });
+  reset.addEventListener("click", () => choose(object));
+  for (const tab of tabs) tab.addEventListener("click", () => choose(Number(tab.dataset.object)));
+  canvas.addEventListener("pointerdown", event => {
+    if (drag || event.button !== 0) return;
+    drag = { id: event.pointerId, x: event.clientX, y: event.clientY };
+    canvas.setPointerCapture(event.pointerId);
+  });
+  canvas.addEventListener("pointermove", event => {
+    if (drag?.id !== event.pointerId) return;
+    yaw -= (event.clientX - drag.x) * 0.009;
+    pitch = clampPitch(pitch + (event.clientY - drag.y) * 0.008);
+    drag.x = event.clientX;
+    drag.y = event.clientY;
+    queue();
+  });
+  canvas.addEventListener("lostpointercapture", () => { drag = undefined; });
+  canvas.addEventListener("keydown", event => {
+    const arrows = { ArrowLeft: [-0.13, 0], ArrowRight: [0.13, 0], ArrowUp: [0, 0.10], ArrowDown: [0, -0.10] };
+    const movement = arrows[event.key];
+    if (!movement) return;
+    event.preventDefault();
+    yaw += movement[0];
+    pitch = clampPitch(pitch + movement[1]);
+    queue();
+  });
+  new ResizeObserver(queue).observe(canvas);
+  reduced.addEventListener("change", queue);
+  for (const button of [...tabs, action, reset]) button.disabled = false;
+  choose(0);
+}
+
+try {
+  start();
+} catch (error) {
+  console.error(error);
+  canvas.hidden = true;
+  document.querySelector(".hint").hidden = true;
+  const problem = document.querySelector("#problem");
+  problem.textContent = "The 3D scene couldn’t start. Open the file in a browser with WebGL enabled.";
+  problem.hidden = false;
+}
+</script>
+</body>
+</html>
