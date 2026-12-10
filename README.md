@@ -12,7 +12,7 @@ Describe a machine, a device or an organ as plain data. Get an interactive exhib
 [![Licence: Apache-2.0](https://img.shields.io/badge/licence-Apache--2.0-ff4f9a?labelColor=09080c)](LICENSE)
 [![Live demo](https://img.shields.io/badge/live%20demo-open-ff4f9a?labelColor=09080c)](https://primitivelabai.github.io/decoder/)
 
-[**Open the live demo**](https://primitivelabai.github.io/decoder/) · [Run it locally](#run-it) · [Use it from an agent](#use-it-from-an-agent)
+[**Open the live demo**](https://primitivelabai.github.io/decoder/) · [December gallery](#december-experiments) · [Run it locally](#run-it) · [Use it from an agent](#use-it-from-an-agent)
 
 <img src="docs/media/hero-espresso.jpg" alt="The espresso machine exhibit: a 3D cutaway with live boiler pressure, flow and temperature readouts" width="100%">
 
@@ -42,6 +42,69 @@ Describe a machine, a device or an organ as plain data. Get an interactive exhib
 |                             **Four-stroke engine**                             |                                **Mirrorless camera**                                |                                  **Processor**                                   |
 |  <img src="docs/media/exhibit-mechanical_pencil.jpg" alt="Mechanical pencil">  |   <img src="docs/media/exhibit-vintage_television.jpg" alt="Vintage television">    |                                                                                  |
 |                             **Mechanical pencil**                              |                               **Vintage television**                                |                                                                                  |
+
+## December experiments
+
+Eight playful, interactive pieces made with decoder for the holidays. Each one is a single HTML file that runs in your browser, so click a picture and play.
+
+<table>
+  <tr>
+    <td width="50%" valign="top">
+      <a href="https://primitivelabai.github.io/decoder/december/drop-the-needle.html"><img src="docs/media/december/drop-the-needle.jpg" alt="Drop the Needle"></a>
+      <br><a href="https://primitivelabai.github.io/decoder/december/drop-the-needle.html"><b>Drop the Needle</b></a>
+      <br><sub>Start the record and wait for the brass and a little Christmas snow.</sub>
+    </td>
+    <td width="50%" valign="top">
+      <a href="https://primitivelabai.github.io/decoder/december/nutcracker-after-dark.html"><img src="docs/media/december/nutcracker-after-dark.jpg" alt="Nutcracker After Dark"></a>
+      <br><a href="https://primitivelabai.github.io/decoder/december/nutcracker-after-dark.html"><b>Nutcracker After Dark</b></a>
+      <br><sub>Crack him open and let the Christmas band out.</sub>
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top">
+      <a href="https://primitivelabai.github.io/decoder/december/snow-day.html"><img src="docs/media/december/snow-day.jpg" alt="Snow Day"></a>
+      <br><a href="https://primitivelabai.github.io/decoder/december/snow-day.html"><b>Snow Day</b></a>
+      <br><sub>Give the scarf a tug, then build the snowman back up.</sub>
+    </td>
+    <td width="50%" valign="top">
+      <a href="https://primitivelabai.github.io/decoder/december/midnight-ticket-machine.html"><img src="docs/media/december/midnight-ticket-machine.jpg" alt="Midnight Ticket Machine"></a>
+      <br><a href="https://primitivelabai.github.io/decoder/december/midnight-ticket-machine.html"><b>Midnight Ticket Machine</b></a>
+      <br><sub>Drop a coin and watch a gig ticket come off the rollers.</sub>
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top">
+      <a href="https://primitivelabai.github.io/decoder/december/powder-run.html"><img src="docs/media/december/powder-run.jpg" alt="Powder Run"></a>
+      <br><a href="https://primitivelabai.github.io/decoder/december/powder-run.html"><b>Powder Run</b></a>
+      <br><sub>Unfold the trail, then send the snowmobile into the jump.</sub>
+    </td>
+    <td width="50%" valign="top">
+      <a href="https://primitivelabai.github.io/decoder/december/the-lock-has-a-rhythm.html"><img src="docs/media/december/the-lock-has-a-rhythm.jpg" alt="The Lock Has a Rhythm"></a>
+      <br><a href="https://primitivelabai.github.io/decoder/december/the-lock-has-a-rhythm.html"><b>The Lock Has a Rhythm</b></a>
+      <br><sub>A 3D toy model of the maths behind Shor’s algorithm.</sub>
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top">
+      <a href="https://primitivelabai.github.io/decoder/december/milky-way-tea.html"><img src="docs/media/december/milky-way-tea.jpg" alt="Milky Way Tea"></a>
+      <br><a href="https://primitivelabai.github.io/decoder/december/milky-way-tea.html"><b>Milky Way Tea</b></a>
+      <br><sub>Tilt the teapot and keep pouring until the sky spills over.</sub>
+    </td>
+    <td width="50%" valign="top">
+      <a href="https://primitivelabai.github.io/decoder/december/odd-objects.html"><img src="docs/media/december/odd-objects.jpg" alt="Odd Objects"></a>
+      <br><a href="https://primitivelabai.github.io/decoder/december/odd-objects.html"><b>Odd Objects</b></a>
+      <br><sub>A shy mug and a restless spoon, with motion you can borrow.</sub>
+    </td>
+  </tr>
+</table>
+
+[**Open the whole December gallery**](https://primitivelabai.github.io/decoder/december/)
+
+### Make your own
+
+These all started as a sentence. Install the [agent skill](#use-it-from-an-agent), ask your agent for the object you can't stop thinking about (a music box, a snow globe, your grandmother's radio), then pull it apart, make it move and export it as one HTML file.
+
+Made something? [Open a pull request](https://github.com/Primitivelabai/decoder/pulls) with your `.decoder.json` or exported HTML and we'll add the best ones to the gallery. Strange, silly and seasonal are all welcome.
 
 ## Studio
 

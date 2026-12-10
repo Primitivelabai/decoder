@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- README: a December experiments section with pictures of all eight holiday pieces, links to play them, and an invitation to make your own and send it in.
 - New exhibit: a vintage valve-era television with a rabbit-ear antenna and the deep back that holds its picture tube. Spread the ears to change the signal, turn the channel knob, and follow the electron beam from the gun to the screen.
 - Removed the bloom pass. It was catching bright reflections on metal and glass, so parts glowed with a white haze in Select mode, and the look jumped when switching to Move, Rotate or Scale (those modes skip post-processing).
 
