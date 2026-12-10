@@ -45,7 +45,7 @@ Describe a machine, a device or an organ as plain data. Get an interactive exhib
 
 ## December experiments
 
-Eight playful, interactive pieces made with decoder for the holidays. Each one is a single HTML file that runs in your browser, so click a picture and play.
+Five playful, interactive Christmas pieces made with decoder. Each one is a single HTML file that runs in your browser, so click a picture and play.
 
 <table>
   <tr>
@@ -77,23 +77,6 @@ Eight playful, interactive pieces made with decoder for the holidays. Each one i
       <a href="https://primitivelabai.github.io/decoder/december/powder-run.html"><img src="docs/media/december/powder-run.jpg" alt="Powder Run"></a>
       <br><a href="https://primitivelabai.github.io/decoder/december/powder-run.html"><b>Powder Run</b></a>
       <br><sub>Unfold the trail, then send the snowmobile into the jump.</sub>
-    </td>
-    <td width="50%" valign="top">
-      <a href="https://primitivelabai.github.io/decoder/december/the-lock-has-a-rhythm.html"><img src="docs/media/december/the-lock-has-a-rhythm.jpg" alt="The Lock Has a Rhythm"></a>
-      <br><a href="https://primitivelabai.github.io/decoder/december/the-lock-has-a-rhythm.html"><b>The Lock Has a Rhythm</b></a>
-      <br><sub>A 3D toy model of the maths behind Shor’s algorithm.</sub>
-    </td>
-  </tr>
-  <tr>
-    <td width="50%" valign="top">
-      <a href="https://primitivelabai.github.io/decoder/december/milky-way-tea.html"><img src="docs/media/december/milky-way-tea.jpg" alt="Milky Way Tea"></a>
-      <br><a href="https://primitivelabai.github.io/decoder/december/milky-way-tea.html"><b>Milky Way Tea</b></a>
-      <br><sub>Tilt the teapot and keep pouring until the sky spills over.</sub>
-    </td>
-    <td width="50%" valign="top">
-      <a href="https://primitivelabai.github.io/decoder/december/odd-objects.html"><img src="docs/media/december/odd-objects.jpg" alt="Odd Objects"></a>
-      <br><a href="https://primitivelabai.github.io/decoder/december/odd-objects.html"><b>Odd Objects</b></a>
-      <br><sub>A shy mug and a restless spoon, with motion you can borrow.</sub>
     </td>
   </tr>
 </table>
