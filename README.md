@@ -192,4 +192,8 @@ Exhibits are educational models, not certified engineering analyses. Every part 
 
 Apache License 2.0. See `LICENSE` and `THIRD_PARTY_NOTICES.md`.
 
-<div align="center"><sub>Made by Primitive Labs in Australia.</sub></div>
+<div align="center"><sub>Made by Primitive AI Labs in Perth, Australia.</sub></div>
+
+---
+
+<p align="center"><a href="https://github.com/Primitivelabai">primitive ai labs</a> · <a href="https://primitiveai.com.au/showcase">Project showcase</a> · <a href="https://primitiveai.com.au/science">Science</a></p>
